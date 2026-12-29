@@ -39,8 +39,10 @@ function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 function dateLabel(d){if(!d)return '';return new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}
 function dueText(d){if(!d)return '';if(d<today())return 'Overdue · '+dateLabel(d);if(d===today())return 'Due today';return 'Due '+dateLabel(d)}
 function addTask(t){data.tasks.unshift({id:Date.now()+Math.random(),title:t.title,due:t.due||'',type:t.type||'Personal',className:t.className||'',priority:t.priority||'Normal',done:false,notes:t.notes||''});save();render()}
-function taskRows(items){if(!items.length)return '<div class="empty">Nothing here yet. Add something when you're ready.</div>';return items.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div style="flex:1;min-width:0"><div class="taskname">${esc(t.title)}</div><div class="muted" style="font-size:12px;margin-top:4px">${esc(t.className||t.type)} ${t.due?'· '+esc(dueText(t.due)):''}</div></div><button class="iconbtn" style="padding:5px 8px" onclick="editTask('${t.id}')">···</button></div>`).join('')}
-function render(){
+function taskRows(items){
+if(!items.length)return '<div class="empty">Nothing here yet. Add something when you\'re ready.</div>';
+return items.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div style="flex:1;min-width:0"><div class="taskname">${esc(t.title)}</div><div class="muted" style="font-size:12px;margin-top:4px">${esc(t.className||t.type)} ${t.due?'· '+esc(dueText(t.due)):''}</div></div><button class="iconbtn" style="padding:5px 8px" onclick="editTask('${t.id}')">···</button></div>`).join('');
+}
 document.body.classList.toggle('dark',data.theme==='dark');$('#themeBtn').textContent=data.theme==='dark'?'☀':'☾';
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
 const main=$('#app'); if(tab==='home')main.innerHTML=home();if(tab==='school')main.innerHTML=school();if(tab==='calendar')main.innerHTML=calendar();if(tab==='todo')main.innerHTML=todo();
