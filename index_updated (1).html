@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf1fb">
+<title>Daymark — Your day, in view</title>
+<style>
+:root{
+  --bg:#eaf1fb;--surface:#fff;--surface2:#f5f8fd;--text:#202b3c;--muted:#738096;
+  --line:#e5eaf2;--accent:#5579c9;--accent2:#e8efff;--green:#32866d;--red:#c65e64;
+  --shadow:0 8px 28px rgba(43,64,100,.07);--radius:18px;
+}
+body.dark{
+  --bg:#111827;--surface:#1b2637;--surface2:#202e42;--text:#edf2fb;--muted:#a1aec2;
+  --line:#2d3b50;--accent:#91adf4;--accent2:#293a5c;--green:#73c7a9;--red:#ef9298;
+  --shadow:0 8px 28px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:28px 24px 50px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}
+
+.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:9px;align-items:center}
+.icon-btn,.secondary,.primary,.danger{border:0;border-radius:11px;padding:10px 14px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.icon-btn{width:42px;height:42px;padding:0;font-size:18px}
+.primary{background:var(--accent);color:white;font-weight:650;box-shadow:none}
+.secondary{border:1px solid var(--line);box-shadow:none}
+.danger{color:var(--red);background:transparent;box-shadow:none;padding:7px}
+.tabs{display:flex;gap:4px;background:var(--surface);padding:5px;border-radius:14px;box-shadow:var(--shadow);width:max-content;margin-bottom:25px;position:sticky;top:8px;z-index:5}
+.tab{border:0;background:transparent;color:var(--muted);padding:9px 15px;border-radius:10px;font-weight:600;white-space:nowrap}
+.tab.active{background:var(--accent2);color:var(--accent)}
+.view{display:none}.view.active{display:block}
+.greeting{margin:0 0 4px;font-size:27px;letter-spacing:-.8px}.subhead{margin:0 0 22px;color:var(--muted)}
+.grid{display:grid;gap:18px}.home-grid{grid-template-columns:1.1fr .9fr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0;font-weight:700}.small-muted{font-size:12px;color:var(--muted)}
+.task-list{display:grid;gap:10px}.task-row{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.task-row:last-child{border:0}
+.check{width:19px;height:19px;border:1.7px solid #aab5c7;border-radius:6px;flex:0 0 auto;margin-top:2px;background:transparent}
+.check.done{background:var(--green);border-color:var(--green);position:relative}.check.done:after{content:"✓";color:white;position:absolute;left:3px;top:-2px;font-size:14px}
+.task-main{flex:1;min-width:0}.task-title{font-weight:600}.task-meta{font-size:12px;color:var(--muted);margin-top:2px}.task-row.completed .task-title{text-decoration:line-through;color:var(--muted)}
+.progress-track{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:4px}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.quote-card{background:linear-gradient(135deg,var(--accent2),var(--surface));border:1px solid var(--line)}
+.quote-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:800}.quote-text{font-size:19px;line-height:1.4;font-weight:650;margin:9px 0 4px;letter-spacing:-.2px}.quote-author{color:var(--muted);font-size:12px}
+.tools-grid{grid-template-columns:1fr 1fr;align-items:stretch}
+.timer-wrap{display:flex;gap:18px;align-items:center}.timer-ring{width:136px;height:136px;flex:0 0 auto;position:relative;display:grid;place-items:center;user-select:none}
+.timer-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.timer-ring circle{fill:none;stroke:var(--line);stroke-width:8}.timer-ring .progress{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:0;transition:stroke-dashoffset .25s}
+.timer-ring>div{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.timer-time{display:block;width:100%;text-align:center;font-size:25px;font-weight:750;letter-spacing:-1px;font-variant-numeric:tabular-nums}.timer-caption{display:block;width:100%;text-align:center;font-size:11px;color:var(--muted)}
+.timer-controls{flex:0 0 auto;min-width:150px}.timer-hint{flex:1;min-width:150px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:16px 18px;border-radius:13px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.5}.timer-hint strong{color:var(--text);font-size:14px}.timer-controls label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.timer-controls input{width:85px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text)}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.btn-row button{padding:8px 12px;font-size:12px}
+.notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.notes-grid.one-column{grid-template-columns:1fr}.notes-grid.two-column{grid-template-columns:repeat(2,minmax(0,1fr))}.hide{display:none!important}.notes-layout-toggle{display:flex;gap:5px}.notes-layout-toggle button{padding:6px 9px;font-size:11px}.notes-layout-toggle button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.note{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:11px;min-height:110px;display:flex;flex-direction:column}
+.note textarea{resize:vertical;min-height:72px;border:0;outline:0;background:transparent;color:var(--text);width:100%;font-size:13px;flex:1}
+.note-foot{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}
+.empty{padding:20px 8px;text-align:center;color:var(--muted);font-size:13px}
+.section-title{font-size:25px;letter-spacing:-.7px;margin:0 0 4px}.section-desc{color:var(--muted);margin:0 0 20px}
+.classes-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.class-card{cursor:pointer;transition:transform .15s}.class-detail-exit{animation:classExit .2s ease forwards}@keyframes classExit{to{opacity:0;transform:translateX(22px)}}.class-card:hover{transform:translateY(-2px)}.class-card h3{margin:0 0 8px;font-size:17px}.grade{font-size:28px;font-weight:750;letter-spacing:-1px}.class-card .small-muted{margin-top:4px}
+.inline-actions{display:flex;gap:8px;align-items:center}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.back-btn{background:transparent;border:0;color:var(--accent);padding:0;font-weight:650;margin-bottom:12px}
+.detail-grid{grid-template-columns:1fr 1fr}.detail-grade{font-size:38px;font-weight:800}.grade-edit{display:block;border:0;background:transparent;color:var(--text);padding:0;text-align:left;font-family:inherit;font-size:38px;font-weight:800;cursor:pointer}.grade-edit:after{content:"✎";font-size:15px;color:var(--muted);margin-left:9px}.grade-updated{margin-top:4px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}.modal .form-grid{align-items:start}.modal .field{min-width:0}.school-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}.school-fields .field{min-width:0}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:650}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--surface2);color:var(--text);outline-color:var(--accent)}
+.field textarea{min-height:75px;resize:vertical}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(10,18,32,.48);z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}
+.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 17px;font-size:20px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.calendar-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.cal-month{font-weight:750;font-size:17px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:28px repeat(6,64px);gap:5px}.weekday{text-align:center;color:var(--muted);font-size:11px;padding:6px 0;min-width:0}
+.day{height:64px;min-height:0;min-width:0;width:100%;overflow:hidden;border:1px solid transparent;border-radius:10px;background:var(--surface2);color:var(--text);padding:6px;text-align:left;font-size:12px;position:relative}
+.day.muted{opacity:.35}.day.selected{border-color:var(--accent);background:var(--accent2)}.day.today:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--accent);bottom:6px;left:50%;transform:translateX(-50%)}
+.day-markers{display:grid;grid-template-columns:repeat(2,7px);grid-auto-rows:7px;gap:2px;justify-content:center;align-content:start;height:18px;margin:4px auto 0;overflow:hidden}.day-markers .legend-dot{width:7px;height:7px;margin:0}
+.event-row{padding:11px 10px;border-bottom:1px solid var(--line);border-left:4px solid var(--event);border-radius:7px;margin:5px 0;background:var(--surface2)}.event-row:last-child{border-bottom:0}.event-name{font-weight:650}.event-meta{font-size:12px;color:var(--muted)}
+.event-row.school,.calendar-item.school{border-left-color:#6485b5}.event-row.personal,.calendar-item.personal{border-left-color:#5d927d}.event-row.extracurricular,.calendar-item.extracurricular{border-left-color:#9675bd}.event-row.event,.calendar-item.event{border-left-color:#d99a55}.event-row.holiday,.calendar-item.holiday{border-left-color:#c97878}
+:root{--event:#d99a55}.calendar-views{display:flex;gap:6px;margin-bottom:12px}.calendar-views button{padding:8px 13px}.calendar-views button.active{background:var(--accent);color:#fff;border-color:var(--accent)}.week-layout-toggle{display:flex;gap:6px;margin-bottom:12px}.week-layout-toggle button{padding:7px 12px;font-size:12px}.week-layout-toggle button.active{background:var(--accent);color:#fff;border-color:var(--accent)}.week-strip{display:grid;grid-template-columns:repeat(7,minmax(115px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}.week-list{display:grid;grid-template-columns:1fr;gap:10px}.week-list-day{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--surface2);padding:14px 16px;text-align:left;color:var(--text);cursor:pointer}.week-list-day.selected{border:2px solid var(--accent);background:var(--accent2)}.week-list-heading{font-weight:750;margin-bottom:7px}.week-list-items{display:grid;grid-template-columns:1fr;gap:5px}.week-list-day .week-empty{font-size:12px;color:var(--muted)}.week-day{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface2);padding:10px;cursor:pointer;text-align:left;color:var(--text)}.week-day.selected{border:2px solid var(--accent);background:var(--accent2)}.week-day.today .week-date{color:var(--accent);font-weight:800}.week-name{font-size:11px;color:var(--muted)}.week-date{font-weight:750;margin:3px 0 8px}.calendar-item{font-size:11px;padding:5px 6px;margin-top:5px;border-left:3px solid var(--event);background:var(--surface);border-radius:5px;overflow-wrap:anywhere}.week-day .week-empty{font-size:10px;color:var(--muted);margin-top:5px}.calendar-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.day-agenda{margin-top:16px}.agenda-event{padding:10px 12px;border-left:4px solid var(--event);background:var(--surface2);border-radius:9px;margin:7px 0}.agenda-event .event-meta{margin-top:3px}.agenda-event.school{border-color:#6485b5}.agenda-event.personal{border-color:#5d927d}.agenda-event.extracurricular{border-color:#9675bd}.agenda-event.event{border-color:#d99a55}.agenda-event.holiday{border-color:#c97878}
+.todo-layout{grid-template-columns:1fr .7fr}
+.todo-group{margin-top:14px;padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.todo-group:first-child{margin-top:0}.todo-group h3{display:inline-flex;align-items:center;font-size:13px;margin:0 0 10px;padding:5px 10px;border-radius:999px;background:var(--accent2);color:var(--accent);font-weight:700}.filter-row{display:flex;gap:6px;flex-wrap:wrap}.filter-row button{font-size:12px;padding:7px 10px}.todo-heading{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:14px}.todo-heading h2{margin:0}.todo-heading .filter-row{width:100%;padding-bottom:2px}.todo-heading .filter-row button{min-width:66px}.todo-heading .filter-row button.active-filter{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--accent2);color:var(--accent);font-size:11px;font-weight:650}
+.saved{color:var(--green);font-size:11px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+@media(max-width:800px){.home-grid,.calendar-layout,.todo-layout,.detail-grid{grid-template-columns:1fr}.tools-grid{grid-template-columns:1fr}.app{padding:18px 14px 40px}.tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;overflow:visible}.tab{padding:9px 4px;font-size:13px;white-space:nowrap;min-width:0}.timer-wrap{justify-content:flex-start}}
+@media(max-width:800px){.field input,.field select,.field textarea,.note textarea,#classNotes{font-size:16px!important}.tabs{top:8px;border-radius:14px;margin-left:0;margin-right:0;width:100%}.classes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.class-card{padding:13px}.class-card h3{font-size:14px;overflow-wrap:anywhere}.class-card .grade{font-size:23px}.school-fields{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:1/-1}}
+@media(max-width:600px){.notes-layout-toggle .control-label{display:none}.notes-layout-toggle button{width:34px;height:34px;padding:0;font-size:16px}.notes-layout-toggle button .control-icon{display:inline!important}.note-add-label{display:none}#addNote{width:34px;height:34px;padding:0;font-size:20px;line-height:1}}@media(min-width:601px){.notes-layout-toggle .control-icon{display:none}}@media(max-width:380px){.app{padding-left:10px;padding-right:10px}.tab{font-size:12px;padding:9px 2px}.card{padding:16px}}
+@media(max-width:800px){.timer-hint{display:none}.timer-controls{flex:1}}
+@media(max-width:460px){.week-strip{grid-template-columns:repeat(7,132px)}.notes-grid{grid-template-columns:1fr}.notes-grid.two-column{grid-template-columns:repeat(2,minmax(0,1fr))}.notes-grid.one-column{grid-template-columns:1fr}.timer-ring{width:118px;height:118px}.timer-ring svg{width:118px;height:118px}.day{min-height:43px}.greeting{font-size:24px}.class-card .card-head{gap:4px}.class-card .card-head .small-muted{font-size:10px}.class-card .pill{font-size:10px;padding:3px 6px}}
+html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior-x:none}.app{width:100%;min-width:0}.modal,.modal-backdrop{overscroll-behavior:contain}.field input,.field select,.field textarea{min-width:0;max-width:100%}.field input[type="date"]{width:min(100%,220px);max-width:220px;min-width:0;padding:8px 9px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div><h1>Daymark</h1><p>Your day, in view.</p></div></div>
+  <div class="header-actions"><button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">☾</button></div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-view="home">Home</button><button class="tab" data-view="school">School</button><button class="tab" data-view="calendar">Calendar</button><button class="tab" data-view="todo">To-Do</button>
+</nav>
+
+<main>
+<section class="view active" id="home">
+  <h2 class="greeting" id="greeting">Good afternoon.</h2><p class="subhead" id="dateLine"></p>
+  <div class="grid home-grid">
+    <div class="grid">
+      <div class="card">
+        <div class="card-head"><div><h2>Today's Tasks</h2><div class="small-muted" id="progressCount">Your progress: 0 of 0 completed</div></div><button class="primary" id="quickAddTask">+ Add task</button></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="small-muted" id="progressRemaining" style="margin-top:10px">No tasks scheduled for today.</div>
+        <div class="task-list" id="todayTasks" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Upcoming deadlines</h2><button class="secondary" id="seeAllTasks">View all</button></div>
+        <div class="task-list" id="upcomingTasks"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Today's agenda</h2><button class="secondary" id="agendaAddEvent">+ Add event</button></div>
+        <div id="homeAgenda"></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card quote-card">
+        <div class="quote-label">Daily quote</div><div class="quote-text" id="quoteText"></div><div class="quote-author" id="quoteAuthor"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Focus timer</h2><span class="small-muted">Make a little progress</span></div>
+        <div class="timer-wrap">
+          <div class="timer-ring" id="timerRing" aria-label="Focus timer countdown"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"></circle><circle class="progress" id="timerProgress" cx="60" cy="60" r="54"></circle></svg><div><div class="timer-time" id="timerDisplay">20:00</div><div class="timer-caption" id="timerStatus">Ready to focus</div></div></div>
+          <div class="timer-controls"><label for="focusMinutes">Duration (minutes)</label><input id="focusMinutes" type="number" min="1" max="90" value="20"><div class="btn-row"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div></div><div class="timer-hint"><strong>One thing at a time.</strong><span>Choose a task, silence distractions, and give it your attention until the timer ends.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Quick notes</h2><div class="inline-actions"><div class="notes-layout-toggle"><button class="secondary" id="notesOne" type="button" aria-label="One column" title="One column"><span class="control-icon">☰</span><span class="control-label">1 column</span></button><button class="secondary" id="notesTwo" type="button" aria-label="Two columns" title="Two columns"><span class="control-icon">▦</span><span class="control-label">2 columns</span></button></div><button class="secondary" id="addNote" type="button" aria-label="Add note" title="Add note">＋<span class="note-add-label"> Add note</span></button></div></div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <div class="small-muted" style="margin-top:12px"><span class="saved">●</span> Saved on this device</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="school">
+  <div id="schoolOverview">
+    <div class="toolbar"><div><h2 class="section-title">School</h2><p class="section-desc">Keep your classes, grades, and assignments together.</p></div><button class="primary" id="addClass">+ Add class</button></div>
+    <div class="grid classes-grid" id="classesGrid"></div>
+    <div class="card" style="margin-top:18px"><div class="card-head"><h2>All assignments</h2><button class="primary" id="addAssignment">+ Add assignment</button></div><div class="task-list" id="allAssignments"></div></div>
+  </div>
+  <div id="classDetail" style="display:none">
+    <button class="back-btn" id="backToClasses">← All classes</button>
+    <div class="toolbar"><div><h2 class="section-title" id="detailClassName"></h2><p class="section-desc">Class overview</p></div><button class="secondary" id="editClass">Edit class</button></div>
+    <div class="grid detail-grid">
+      <div class="card"><div class="small-muted">Current grade</div><button class="detail-grade grade-edit" id="detailGrade" type="button" aria-label="Edit class grade">—</button><div class="small-muted grade-updated" id="gradeUpdated">Last updated: not recorded</div></div>
+      <div class="card"><div class="card-head"><h2>Class notes</h2></div><div class="field"><textarea id="classNotes" placeholder="Room, teacher, reminders, or anything useful..."></textarea></div><div class="saved" style="margin-top:8px">Saved on this device</div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><div class="card-head"><h2>Assignments & homework</h2><button class="primary" id="addClassAssignment">+ Add assignment</button></div><div class="task-list" id="classAssignments"></div></div>
+  </div>
+</section>
+
+<section class="view" id="calendar">
+  <h2 class="section-title">Calendar</h2><p class="section-desc">Select a day to see what's happening.</p>
+  <div class="calendar-views"><button class="secondary active" data-cal-view="month">Month</button><button class="secondary" data-cal-view="week">Week</button><button class="secondary" data-cal-view="day">Day</button></div>
+  <div class="card"><div class="cal-top"><button class="icon-btn" id="prevMonth">‹</button><div class="cal-month" id="monthLabel"></div><button class="icon-btn" id="nextMonth">›</button></div>
+    <div id="monthView"><div class="cal-grid" id="calendarGrid"></div></div>
+    <div id="weekView" class="hide"><div class="week-layout-toggle" role="group" aria-label="Week layout"><button class="secondary active" type="button" data-week-layout="columns">Side-by-side</button><button class="secondary" type="button" data-week-layout="list">List</button></div><div class="week-strip" id="weekStrip"></div><div class="week-list hide" id="weekList"></div></div>
+    <div id="dayView" class="hide"><div class="card-head"><h2>Day view</h2><button class="primary" id="addEventDay">+ Add event</button></div><div class="day-agenda" id="dayViewContent"></div></div>
+    <div class="calendar-legend"><span><i class="legend-dot" style="background:#6485b5"></i>School</span><span><i class="legend-dot" style="background:#5d927d"></i>Personal</span><span><i class="legend-dot" style="background:#9675bd"></i>Extracurricular</span><span><i class="legend-dot" style="background:#d99a55"></i>Events</span><span><i class="legend-dot" style="background:#c97878"></i>Holidays</span></div>
+  </div>
+  <div class="card day-agenda" id="selectedDayPanel"><div class="card-head"><div><h2 id="selectedDateLabel">Selected day</h2><div class="small-muted">Schedule and due items</div></div><button class="primary" id="addEvent">+ Add event</button></div><div id="dayEvents"></div></div>
+</section>
+
+<section class="view" id="todo">
+  <div class="toolbar"><div><h2 class="section-title">To-Do</h2><p class="section-desc">A simple list of everything you need to get done.</p></div><button class="primary" id="todoAdd">+ Add task</button></div>
+  <div class="card todo-card"><div class="todo-heading"><h2>Your tasks</h2><div class="filter-row"><button class="secondary" data-filter="all">All</button><button class="secondary" data-filter="active">Active</button><button class="secondary" data-filter="completed">Completed</button></div></div><div class="task-list" id="allTodoTasks"></div></div>
+</section>
+</main>
+<footer>Daymark · Your information is saved in this browser on this device.</footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h2 id="modalTitle">Add task</h2><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary" id="modalCancel">Cancel</button><button type="submit" class="primary">Save</button></div></form></div></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const todayISO = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const dateObj = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const fmt = s => dateObj(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+const toISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function syncCalendarMonth(){const d=dateObj(selectedDate);calMonth=d.getMonth();calYear=d.getFullYear();}
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random()));
+const defaultData = {classes:[],tasks:[],events:[],notes:[],priorities:[],classNotes:{}};
+let data;
+try { data=JSON.parse(localStorage.getItem('daymark-v2')) || defaultData; } catch(e){ data=defaultData; }
+data.classes ||= []; data.tasks ||= []; data.events ||= []; data.notes ||= []; data.priorities ||= []; data.classNotes ||= {};
+// Safe one-time field migration: keep all existing task details and only add the new category fields.
+data.tasks.forEach(t=>{
+  if(!t.taskType) t.taskType=t.classId?'School':'Personal';
+  if(!['Personal','Extracurricular','School'].includes(t.taskType)) t.taskType=t.classId?'School':'Personal';
+  if(!t.schoolCategory) t.schoolCategory='Other';
+});
+const save=()=>localStorage.setItem('daymark-v2',JSON.stringify(data));
+let currentView='home', selectedClass=null, selectedDate=todayISO(), calMonth=new Date().getMonth(), calYear=new Date().getFullYear(), taskFilter='all', calendarView='month', weekLayout=localStorage.getItem('daymark-week-layout')||'columns', notesLayout=localStorage.getItem('daymark-notes-layout')||(matchMedia('(max-width:460px)').matches?'one':'two');
+function showView(view){currentView=view;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view)); if(view==='school')renderSchool();if(view==='calendar')renderCalendar();if(view==='todo')renderTodo();}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('themeToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('daymark-dark',document.body.classList.contains('dark')?'1':'0');$('themeToggle').textContent=document.body.classList.contains('dark')?'☀':'☾';});
+if(localStorage.getItem('daymark-dark')==='1'){document.body.classList.add('dark');$('themeToggle').textContent='☀';}
+const now=new Date();$('greeting').textContent=`Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}.`;$('dateLine').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const quotes=[
+ ['“Great things are done by a series of small things brought together.”','Vincent van Gogh'],
+ ['“It always seems impossible until it’s done.”','Nelson Mandela'],
+ ['“The secret of getting ahead is getting started.”','Mark Twain'],
+ ['“Well done is better than well said.”','Benjamin Franklin'],
+ ['“You don’t have to see the whole staircase, just take the first step.”','Martin Luther King Jr.'],
+ ['“Success is the sum of small efforts, repeated day in and day out.”','Robert Collier'],
+ ['“If there is no struggle, there is no progress.”','Frederick Douglass'],
+ ['“There is no substitute for hard work.”','Thomas Edison'],
+ ['“Perseverance is not a long race; it is many short races, one after another.”','Walter Elliot'],
+ ['“The secret of success is constancy to purpose.”','Benjamin Disraeli'],
+ ['“I can accept failure. Everyone fails at something. But I can’t accept not trying.”','Michael Jordan'],
+ ['“Optimism is the faith that leads to achievement.”','Helen Keller']
+];
+const localNow=new Date();const localDay=Math.floor(new Date(localNow.getFullYear(),localNow.getMonth(),localNow.getDate()).getTime()/86400000);const q=quotes[localDay%quotes.length];$('quoteText').textContent=q[0];$('quoteAuthor').textContent=q[1]?'— '+q[1]:'';
+
+function taskCard(t){
+ const c=data.classes.find(x=>x.id===t.classId);
+ const meta=[t.due?fmt(t.due):'No due date',c?c.name:'',t.taskType==='School'?(t.schoolCategory||'Other'):t.taskType||'Personal'].filter(Boolean).join(' · ');
+ return `<div class="task-row ${t.done?'completed':''}"><button class="check ${t.done?'done':''}" data-toggle-task="${t.id}" aria-label="Mark task complete"></button><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(meta)}</div></div><button class="danger" data-delete-task="${t.id}" aria-label="Delete task">×</button></div>`;
+}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderHome(){
+ const today=todayISO(),tod=data.tasks.filter(t=>t.due===today);
+ $('todayTasks').innerHTML=tod.length?tod.map(taskCard).join(''):'<div class="empty">Nothing scheduled for today. Enjoy the breathing room.</div>';
+ const done=tod.filter(t=>t.done).length,total=tod.length,remaining=total-done;
+ $('progressCount').textContent=`Your progress: ${done} of ${total} completed`;
+ $('progressFill').style.width=total?`${done/total*100}%`:'0%';
+ $('progressRemaining').textContent=total?(remaining?`${remaining} ${remaining===1?'task':'tasks'} remaining today.`:'All done for today.'):'No tasks scheduled for today.';
+ $('upcomingTasks').innerHTML=(data.tasks.filter(t=>!t.done&&t.due&&t.due>today).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5).map(taskCard).join('')||'<div class="empty">No upcoming deadlines yet.</div>');
+ $('notesGrid').innerHTML=data.notes.length?data.notes.map(n=>`<div class="note"><textarea data-note="${n.id}" placeholder="Write a note...">${esc(n.text)}</textarea><div class="note-foot"><span>Auto-saved</span><button class="danger" data-delete-note="${n.id}">Delete</button></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Add a note to keep a thought close by.</div>';
+ $('notesGrid').classList.toggle('one-column',notesLayout==='one');$('notesGrid').classList.toggle('two-column',notesLayout==='two');$('notesOne').classList.toggle('active',notesLayout==='one');$('notesTwo').classList.toggle('active',notesLayout==='two');
+ const todaysEvents=data.events.filter(e=>e.date===todayISO()).map(e=>({...e,category:e.category||'Event'}));const todaysHolidays=getHolidays(todayISO().slice(0,4)).filter(h=>h.date===todayISO());const agenda=[...todaysEvents,...todaysHolidays].sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));$('homeAgenda').innerHTML=agenda.length?agenda.map(agendaEventHTML).join(''):'<div class="empty">Nothing scheduled on your calendar today.</div>';
+}
+function renderSchool(){
+ $('schoolOverview').style.display=selectedClass?'none':'block';$('classDetail').style.display=selectedClass?'block':'none';
+ if(selectedClass){const c=data.classes.find(x=>x.id===selectedClass);if(!c){selectedClass=null;renderSchool();return;}$('detailClassName').textContent=c.name;$('detailGrade').textContent=c.grade?(String(c.grade).includes('%')?c.grade:c.grade+'%'):'—';$('gradeUpdated').textContent=c.gradeUpdatedAt?'Last updated: '+new Date(c.gradeUpdatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Last updated: not recorded';$('classNotes').value=data.classNotes[c.id]||'';$('classAssignments').innerHTML=data.tasks.filter(t=>t.classId===c.id && (t.taskType==='School'||!t.taskType)).sort((a,b)=>(a.due||'').localeCompare(b.due||'')).map(taskCard).join('')||'<div class="empty">No assignments for this class yet.</div>';return;}
+ $('classesGrid').innerHTML=data.classes.length?data.classes.slice().sort((a,b)=>{const pa=parseInt(String(a.period||'').match(/\d+/)?.[0]||'999',10),pb=parseInt(String(b.period||'').match(/\d+/)?.[0]||'999',10);return pa-pb;}).map(c=>`<div class="card class-card" data-open-class="${c.id}"><div class="card-head"><span class="pill">${esc(c.period||'Class')}</span><span class="small-muted">Open →</span></div><h3>${esc(c.name)}</h3><div class="grade">${esc(c.grade?(String(c.grade).includes('%')?c.grade:c.grade+'%'):'—')}</div><div class="small-muted">Current grade</div></div>`).join(''):'<div class="card empty" style="grid-column:1/-1">No classes added yet. Add your first class to get started.</div>';
+ $('allAssignments').innerHTML=data.tasks.filter(t=>t.taskType==='School'||t.classId).length?data.tasks.filter(t=>t.taskType==='School'||t.classId).slice().sort((a,b)=>(a.due||'').localeCompare(b.due||'')).map(taskCard).join(''):'<div class="empty">Your assignments will appear here.</div>';
+}
+function renderTodo(){
+ let list=data.tasks.slice().sort((a,b)=>(a.due||'').localeCompare(b.due||''));
+ if(taskFilter==='active')list=list.filter(t=>!t.done);
+ if(taskFilter==='completed')list=list.filter(t=>t.done);
+ const groups=[['School',list.filter(t=>t.taskType==='School'||t.classId)],['Personal',list.filter(t=>(t.taskType||'Personal')==='Personal')],['Extracurricular',list.filter(t=>t.taskType==='Extracurricular')]];
+ document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===taskFilter;b.classList.toggle('active-filter',active);b.setAttribute('aria-pressed',String(active));});
+ $('allTodoTasks').innerHTML=groups.map(([name,items])=>`<section class="todo-group"><h3>${name}</h3><div class="task-list">${items.map(taskCard).join('')||'<div class="empty">No tasks here.</div>'}</div></section>`).join('');
+}
+function getHolidays(year){
+ const y=Number(year),out=[];const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const nthWeekday=(month,weekday,n)=>{const d=new Date(y,month,1);d.setDate(1+((7+weekday-d.getDay())%7)+(n-1)*7);return d;};
+ const lastWeekday=(month,weekday)=>{const d=new Date(y,month+1,0);d.setDate(d.getDate()-((7+d.getDay()-weekday)%7));return d;};
+ const add=(name,d)=>out.push({id:'holiday-'+name+'-'+iso(d),title:name,date:iso(d),category:'Holiday',holiday:true});
+ add("New Year's Day",new Date(y,0,1));add('Martin Luther King Jr. Day',nthWeekday(0,1,3));add("Presidents' Day",nthWeekday(1,1,3));add('Memorial Day',lastWeekday(4,1));add('Independence Day',new Date(y,6,4));add('Labor Day',nthWeekday(8,1,1));add('Thanksgiving Day',nthWeekday(10,4,4));add('Christmas Day',new Date(y,11,25));
+ return out;
+}
+function categoryClass(category='Event'){return String(category).toLowerCase()==='school'?'school':String(category).toLowerCase()==='personal'?'personal':String(category).toLowerCase()==='extracurricular'?'extracurricular':String(category).toLowerCase()==='holiday'?'holiday':'event';}
+function agendaEventHTML(e){const cat=e.holiday?'holiday':categoryClass(e.category||'Event');return `<div class="agenda-event ${cat}"><div class="event-name">${esc(e.title)}</div><div class="event-meta">${e.time?esc(formatTime(e.time))+' · ':''}${esc(e.category||'Event')}${e.notes?' · '+esc(e.notes):''}</div></div>`;}
+function formatTime(value){if(!value)return '';const [h,m]=value.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
+function itemsForDate(date){const ev=data.events.filter(e=>e.date===date).map(e=>({...e,category:e.category||'Event'}));const holidays=getHolidays(date.slice(0,4)).filter(h=>h.date===date);const tasks=data.tasks.filter(t=>t.due===date);return {events:[...ev,...holidays].sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99')),tasks};}
+function renderCalendar(){
+ if(calendarView==='week'){const start=weekStart(selectedDate),end=new Date(start);end.setDate(start.getDate()+6);$('monthLabel').textContent=`${start.toLocaleDateString(undefined,{month:'short',day:'numeric'})} – ${end.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}`;}else if(calendarView==='day'){$('monthLabel').textContent=dateObj(selectedDate).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});}else{$('monthLabel').textContent=new Date(calYear,calMonth,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});}
+ document.querySelectorAll('[data-cal-view]').forEach(b=>b.classList.toggle('active',b.dataset.calView===calendarView));
+ $('monthView').classList.toggle('hide',calendarView!=='month');$('weekView').classList.toggle('hide',calendarView!=='week');$('weekStrip').classList.toggle('hide',weekLayout!=='columns');$('weekList').classList.toggle('hide',weekLayout!=='list');document.querySelectorAll('[data-week-layout]').forEach(b=>b.classList.toggle('active',b.dataset.weekLayout===weekLayout));$('dayView').classList.toggle('hide',calendarView!=='day');$('selectedDayPanel').classList.toggle('hide',calendarView==='day');
+ const first=new Date(calYear,calMonth,1),offset=first.getDay(),days=new Date(calYear,calMonth+1,0).getDate(),prevDays=new Date(calYear,calMonth,0).getDate();
+ let cells='<div class="weekday">Sun</div><div class="weekday">Mon</div><div class="weekday">Tue</div><div class="weekday">Wed</div><div class="weekday">Thu</div><div class="weekday">Fri</div><div class="weekday">Sat</div>';
+ for(let i=0;i<42;i++){let n,mo=calMonth,yr=calYear,muted=false;if(i<offset){n=prevDays-offset+i+1;mo-- ;muted=true;}else if(i>=offset+days){n=i-offset-days+1;mo++;muted=true;}else n=i-offset+1;if(mo<0){mo=11;yr--;}if(mo>11){mo=0;yr++;}const iso=`${yr}-${String(mo+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;const {events,tasks}=itemsForDate(iso);const cats=[...events.map(e=>e.holiday?'holiday':categoryClass(e.category)),...tasks.map(t=>categoryClass(t.taskType||'Personal'))];const markers=cats.slice(0,4).map(c=>`<i class="legend-dot" style="background:${({school:'#6485b5',personal:'#5d927d',extracurricular:'#9675bd',event:'#d99a55',holiday:'#c97878'})[c]}"></i>`).join('');cells+=`<button class="day ${muted?'muted':''} ${iso===selectedDate?'selected':''} ${iso===todayISO()?'today':''}" data-date="${iso}"><span>${n}</span><div class="day-markers">${markers}</div></button>`;}
+ $('calendarGrid').innerHTML=cells;renderWeekView();renderWeekList();renderDayView();renderDayEvents();
+}
+function weekStart(date){const d=dateObj(date);d.setDate(d.getDate()-d.getDay());return d;}
+function renderWeekView(){const start=weekStart(selectedDate),days=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const {events,tasks}=itemsForDate(iso);const items=[...events.map(e=>({title:e.title,cat:e.holiday?'holiday':categoryClass(e.category),time:e.time,holiday:e.holiday})),...tasks.map(t=>({title:t.title,cat:categoryClass(t.taskType||'Personal'),time:'',done:t.done}))];days.push(`<button class="week-day ${iso===selectedDate?'selected':''} ${iso===todayISO()?'today':''}" data-date="${iso}"><div class="week-name">${d.toLocaleDateString(undefined,{weekday:'short'})}</div><div class="week-date">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</div>${items.length?items.map(it=>`<div class="calendar-item ${it.cat}">${it.time?formatTime(it.time)+' · ':''}${esc(it.title)}</div>`).join(''):'<div class="week-empty">Nothing scheduled</div>'}</button>`);} $('weekStrip').innerHTML=days.join('');}
+function renderWeekList(){const start=weekStart(selectedDate),days=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=toISO(d);const {events,tasks}=itemsForDate(iso);const items=[...events.map(e=>({title:e.title,cat:e.holiday?'holiday':categoryClass(e.category),time:e.time,meta:e.category||'Event'})),...tasks.map(t=>({title:t.title,cat:categoryClass(t.taskType||'Personal'),time:'',meta:t.taskType||'Personal'}))];days.push(`<button class="week-list-day ${iso===selectedDate?'selected':''}" data-date="${iso}"><div class="week-list-heading">${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div>${items.length?`<div class="week-list-items">${items.map(it=>`<div class="calendar-item ${it.cat}">${it.time?formatTime(it.time)+' · ':''}${esc(it.title)} <span class="small-muted">${esc(it.meta)}</span></div>`).join('')}</div>`:'<div class="week-empty">Nothing scheduled</div>'}</button>`);} $('weekList').innerHTML=days.join('');}
+function renderDayView(){const {events,tasks}=itemsForDate(selectedDate);const list=[...events.map(e=>agendaEventHTML(e)),...tasks.map(t=>taskCard(t))];$('dayViewContent').innerHTML=`<h3>${dateObj(selectedDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h3>${list.length?list.join(''):'<div class="empty">Nothing scheduled for this day.</div>'}`;}
+function renderDayEvents(){
+ $('selectedDateLabel').textContent=dateObj(selectedDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ const {events,tasks}=itemsForDate(selectedDate);const all=[...events.map(agendaEventHTML),...tasks.map(taskCard)];$('dayEvents').innerHTML=all.length?all.join(''):'<div class="empty">Nothing scheduled for this day yet.</div>';
+}
+function openModal(title,fields,onSave){
+ $('modalTitle').textContent=title;$('modalFields').innerHTML=fields;$('modalBackdrop').classList.add('open');
+ const form=$('modalForm');form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form);onSave(Object.fromEntries(fd.entries()));closeModal();};
+}
+function closeModal(){$('modalBackdrop').classList.remove('open');$('modalForm').onsubmit=null;}
+$('modalCancel').onclick=closeModal;$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
+function classOptions(selected=''){return '<option value="">Choose a class</option>'+data.classes.map(c=>`<option value="${c.id}" ${c.id===selected?'selected':''}>${esc(c.name)}</option>`).join('');}
+function taskFields(defaultDate=todayISO(),classId='',mode='personal'){
+ const initial=mode==='school'?'School':'Personal';
+ return `<div class="form-grid">
+ <div class="field full"><label>Task name</label><input name="title" required maxlength="100" placeholder="e.g. Finish chapter review"></div>
+ <div class="field"><label>Due date</label><input type="date" name="due" value="${defaultDate}"></div>
+ <div class="field"><label>Category</label><select name="taskType" id="taskType"><option ${initial==='Personal'?'selected':''}>Personal</option><option>Extracurricular</option><option ${initial==='School'?'selected':''}>School</option></select></div>
+ <div id="schoolTaskFields" class="school-fields field full" style="display:${initial==='School'?'grid':'none'}">
+   <div class="field"><label>Class</label><select name="classId">${classOptions(classId)}</select></div>
+   <div class="field"><label>School assignment category</label><select name="schoolCategory"><option>Formative</option><option>Homework</option><option>Summative</option><option selected>Other</option></select></div>
+ </div>
+ <div class="field full"><label>Notes / details</label><textarea name="notes" placeholder="Details, reminders, or instructions..."></textarea></div>
+ </div>`;
+}
+function openTaskModal(defaultDate=todayISO(),classId='',mode='personal'){
+ openModal(mode==='school'?'Add assignment':'Add task',taskFields(defaultDate,classId,mode),v=>{
+  data.tasks.push({id:uid(),title:v.title.trim(),due:v.due,taskType:v.taskType,schoolCategory:v.taskType==='School'?(v.schoolCategory||'Other'):'',classId:v.taskType==='School'?v.classId:'',notes:v.notes,done:false});
+  save();refresh();
+ });
+ const typeSelect=$('taskType');
+ if(typeSelect)typeSelect.addEventListener('change',()=>{$('schoolTaskFields').style.display=typeSelect.value==='School'?'grid':'none';});
+}
+$('quickAddTask').onclick=$('todoAdd').onclick=()=>openTaskModal(todayISO(),'','personal');
+$('addAssignment').onclick=()=>openTaskModal(todayISO(),'','school');
+$('addClassAssignment').onclick=()=>openTaskModal(todayISO(),selectedClass||'','school');
+$('addClass').onclick=()=>openModal('Add class',`<div class="form-grid"><div class="field full"><label>Class name</label><input name="name" required placeholder="e.g. Algebra II"></div><div class="field"><label>Current grade</label><input name="grade" inputmode="decimal" placeholder="e.g. 94.5"></div><div class="field"><label>Period (optional)</label><input name="period" placeholder="e.g. 2nd period"></div></div>`,v=>{data.classes.push({id:uid(),name:v.name.trim(),grade:v.grade.trim().replace(/%$/,''),gradeUpdatedAt:v.grade.trim()?new Date().toISOString():null,period:v.period.trim()});save();renderSchool();});
+$('editClass').onclick=()=>{const c=data.classes.find(x=>x.id===selectedClass);if(!c)return;openModal('Edit class',`<div class="form-grid"><div class="field full"><label>Class name</label><input name="name" required value="${esc(c.name)}"></div><div class="field"><label>Current grade</label><input name="grade" inputmode="decimal" value="${esc(String(c.grade||'').replace(/%$/ ,''))}"></div><div class="field"><label>Period</label><input name="period" value="${esc(c.period||'')}"></div></div>`,v=>{const nextGrade=v.grade.trim().replace(/%$/,'');if(nextGrade!==String(c.grade||''))c.gradeUpdatedAt=nextGrade?new Date().toISOString():null;Object.assign(c,{name:v.name.trim(),grade:nextGrade,period:v.period.trim()});save();renderSchool();});};
+$('detailGrade').onclick=()=>{const c=data.classes.find(x=>x.id===selectedClass);if(!c)return;openModal('Update class grade',`<div class="field"><label>Current grade (%)</label><input name="grade" inputmode="decimal" value="${esc(String(c.grade||'').replace(/%$/,''))}" placeholder="e.g. 94.5"></div>`,v=>{const next=v.grade.trim().replace(/%$/,'');if(next!==String(c.grade||''))c.gradeUpdatedAt=next?new Date().toISOString():null;c.grade=next;save();renderSchool();});};
+$('backToClasses').onclick=()=>{selectedClass=null;renderSchool();};
+$('classNotes').addEventListener('input',e=>{data.classNotes[selectedClass]=e.target.value;save();});
+$('addEventDay').onclick=()=>$('addEvent').click();
+$('addEvent').onclick=()=>openModal('Add calendar event',`<div class="form-grid"><div class="field full"><label>Event name</label><input name="title" required placeholder="e.g. Soccer practice"></div><div class="field"><label>Date</label><input type="date" name="date" value="${selectedDate}"></div><div class="field"><label>Time (optional)</label><input type="time" name="time"></div><div class="field"><label>Category</label><select name="category"><option>Event</option><option>School</option><option>Personal</option><option>Extracurricular</option></select></div><div class="field full"><label>Notes</label><textarea name="notes" placeholder="Optional details..."></textarea></div></div>`,v=>{data.events.push({id:uid(),title:v.title.trim(),date:v.date,time:v.time||'',category:v.category||'Event',notes:v.notes});selectedDate=v.date;const d=dateObj(v.date);calMonth=d.getMonth();calYear=d.getFullYear();save();renderCalendar();renderHome();});
+$('prevMonth').onclick=()=>{if(calendarView==='week'){const d=dateObj(selectedDate);d.setDate(d.getDate()-7);selectedDate=toISO(d);}else if(calendarView==='day'){const d=dateObj(selectedDate);d.setDate(d.getDate()-1);selectedDate=toISO(d);}else{calMonth--;if(calMonth<0){calMonth=11;calYear--;}}if(calendarView!=='month')syncCalendarMonth();renderCalendar();};$('nextMonth').onclick=()=>{if(calendarView==='week'){const d=dateObj(selectedDate);d.setDate(d.getDate()+7);selectedDate=toISO(d);}else if(calendarView==='day'){const d=dateObj(selectedDate);d.setDate(d.getDate()+1);selectedDate=toISO(d);}else{calMonth++;if(calMonth>11){calMonth=0;calYear++;}}if(calendarView!=='month')syncCalendarMonth();renderCalendar();};
+document.querySelectorAll('[data-cal-view]').forEach(b=>b.addEventListener('click',()=>{calendarView=b.dataset.calView;renderCalendar();}));document.querySelectorAll('[data-week-layout]').forEach(b=>b.addEventListener('click',()=>{weekLayout=b.dataset.weekLayout;localStorage.setItem('daymark-week-layout',weekLayout);renderCalendar();}));
+$('seeAllTasks').onclick=()=>showView('todo');
+$('addNote').onclick=()=>{data.notes.unshift({id:uid(),text:''});save();renderHome();const el=document.querySelector(`[data-note="${data.notes[0].id}"]`);if(el)el.focus();};
+$('notesOne').onclick=()=>{notesLayout='one';localStorage.setItem('daymark-notes-layout',notesLayout);renderHome();};$('notesTwo').onclick=()=>{notesLayout='two';localStorage.setItem('daymark-notes-layout',notesLayout);renderHome();};$('agendaAddEvent').onclick=()=>{selectedDate=todayISO();syncCalendarMonth();$('addEvent').click();};
+let edgeTouchStart=null;document.addEventListener('touchstart',e=>{if(currentView==='school'&&selectedClass&&e.touches.length===1){const t=e.touches[0];edgeTouchStart={x:t.clientX,y:t.clientY};}else edgeTouchStart=null;},{passive:true});document.addEventListener('touchend',e=>{if(!edgeTouchStart||currentView!=='school'||!selectedClass)return;const t=e.changedTouches[0],dx=t.clientX-edgeTouchStart.x,dy=t.clientY-edgeTouchStart.y;if(edgeTouchStart.x<=26&&dx>85&&Math.abs(dy)<65){const detail=$('classDetail');detail.classList.add('class-detail-exit');setTimeout(()=>{selectedClass=null;detail.classList.remove('class-detail-exit');renderSchool();},190);}edgeTouchStart=null;},{passive:true});
+document.addEventListener('click',e=>{
+ const toggle=e.target.closest('[data-toggle-task]');if(toggle){const t=data.tasks.find(x=>x.id===toggle.dataset.toggleTask);if(t){if(!t.done){const row=toggle.closest('.task-row');if(row){row.classList.add('completing');toggle.classList.add('done');toggle.textContent='✓';}toggle.disabled=true;setTimeout(()=>{t.done=true;save();refresh();},320);}else{t.done=false;save();refresh();}}}
+ const del=e.target.closest('[data-delete-task]');if(del){data.tasks=data.tasks.filter(t=>t.id!==del.dataset.deleteTask);save();refresh();}
+ const dn=e.target.closest('[data-delete-note]');if(dn){data.notes=data.notes.filter(n=>n.id!==dn.dataset.deleteNote);save();renderHome();}
+ const cl=e.target.closest('[data-open-class]');if(cl){selectedClass=cl.dataset.openClass;renderSchool();}
+ const day=e.target.closest('[data-date]');if(day){selectedDate=day.dataset.date;syncCalendarMonth();renderCalendar();}
+});
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-note]')){const n=data.notes.find(x=>x.id===e.target.dataset.note);if(n){n.text=e.target.value;save();}}
+});
+document.addEventListener('change',e=>{
+});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{taskFilter=b.dataset.filter;renderTodo();});
+function refresh(){renderHome();if(currentView==='school')renderSchool();if(currentView==='todo')renderTodo();if(currentView==='calendar')renderCalendar();}
+renderHome();renderSchool();renderCalendar();renderTodo();
+
+// Focus timer: duration is set with the minutes field; the ring shows countdown progress.
+let total=20*60,remaining=total,interval=null,running=false;
+const circumference=339.3;
+function drawTimer(){
+ const mins=Math.floor(remaining/60),secs=remaining%60;
+ $('timerDisplay').textContent=`${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+ $('timerProgress').style.strokeDashoffset=circumference*(1-remaining/total);
+ $('timerStatus').textContent=running?'Focusing':remaining===0?'Session complete':'Ready to focus';
+ $('timerStart').textContent=running?'Pause':'Start';
+}
+function setTimerMinutes(m){if(running)return;const mins=Math.min(90,Math.max(1,Math.round(m)));$('focusMinutes').value=mins;total=mins*60;remaining=total;drawTimer();}
+function resetTimer(){clearInterval(interval);interval=null;running=false;const m=Math.min(90,Math.max(1,Number($('focusMinutes').value)||20));setTimerMinutes(m);}
+$('focusMinutes').addEventListener('change',resetTimer);
+$('timerStart').onclick=()=>{if(running){clearInterval(interval);interval=null;running=false;drawTimer();return;}if(remaining<=0)resetTimer();running=true;drawTimer();interval=setInterval(()=>{remaining--;if(remaining<=0){remaining=0;clearInterval(interval);interval=null;running=false;}drawTimer();},1000);};
+$('timerReset').onclick=resetTimer;drawTimer();
+})();
+</script>
+</body>
+</html>
