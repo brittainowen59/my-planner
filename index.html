@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f7fb">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Dolve — Your day, in view</title>
 <style>
 :root{
@@ -36,7 +40,7 @@ button{cursor:pointer}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
 .brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 
-.brand h1{font-size:21px;margin:0 0 0 1px;letter-spacing:-.5px;transform:translateY(4px)}.brand-title-row{display:flex;align-items:center;gap:8px}.brand-symbol{width:42px;height:42px;object-fit:contain;display:block}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.brand h1{font-size:21px;margin:0 0 0 1px;letter-spacing:-.5px;transform:translateY(4px)}.brand-title-row{display:flex;align-items:center;gap:8px}.brand-symbol{width:42px;height:42px;object-fit:contain;display:block;background:transparent;border:0;box-shadow:none;outline:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
 .header-actions{display:flex;gap:9px;align-items:center}
 .icon-btn,.secondary,.primary,.danger{border:0;border-radius:11px;padding:10px 14px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 .icon-btn{width:42px;height:42px;padding:0;font-size:18px}
@@ -115,6 +119,17 @@ html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior-x:none}.app{
 .progress-track{background:var(--input-surface)}
 .note textarea{background:var(--input-surface);border-radius:8px;padding:8px 9px}
 .timer-controls input{background:var(--input-surface)}
+/* Clearer controls: interactive elements use a crisp surface rather than blending into the page tint. */
+body:not(.dark){--control-surface:#ffffff;--input-surface:#ffffff}
+body.dark{--control-surface:#263449;--input-surface:#202e42}
+.icon-btn,.secondary{background:var(--control-surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(43,64,100,.06)}
+.tabs{background:var(--control-surface)}
+/* Keep completed trivia feedback and agenda items distinct from the tinted page cards. */
+.trivia-feedback,.agenda-event{background:var(--input-surface)}
+/* The compact View all action should remain on one line. */
+#seeAllTasks{white-space:nowrap;flex:0 0 auto;padding-left:12px;padding-right:12px}
+/* Selected note layout is intentionally a strong accent, not a pale page tint. */
+.notes-layout-toggle button.active{background:var(--accent);border-color:var(--accent);color:#fff}
 /* Slightly tighten the overall vertical rhythm without changing the layout. */
 .app{padding-top:22px;padding-bottom:40px}
 header{margin-bottom:23px}
@@ -129,7 +144,7 @@ header{margin-bottom:23px}
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div class="brand-title-row"><img class="brand-symbol" src="dolve-mark.png" alt="Dolve symbol"><h1>Dolve</h1><span class="streak-badge hide" id="triviaStreakBadge" aria-label="Daily trivia streak">🔥 <b id="triviaStreakNumber">0</b></span></div><p>Your day, in view.</p></div>
+  <div class="brand"><div class="brand-title-row"><img class="brand-symbol" src="icon.svg" alt="Dolve symbol"><h1>Dolve</h1><span class="streak-badge hide" id="triviaStreakBadge" aria-label="Daily trivia streak">🔥 <b id="triviaStreakNumber">0</b></span></div><p>Your day, in view.</p></div>
   <div class="header-actions"><button class="icon-btn home-customize-button" id="homeCustomizeBtn" aria-label="Customize home screen" title="Customize Home">☷</button><button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button></div>
 </header>
 <nav class="tabs" aria-label="Main navigation">
