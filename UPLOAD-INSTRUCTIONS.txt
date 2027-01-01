@@ -1,15 +1,17 @@
-DOLVE PLANNER UPDATE — BUTTON CONTRAST + LOGO FIXES
+DOLVE PLANNER — CENTERED LOGO ICON UPDATE
 
-Replace these existing files in your GitHub repository:
+Replace these files in the root of your GitHub repository:
 - index.html
 - manifest.webmanifest
 - manifest.json
-- icon.svg
 - favicon.png
 - apple-touch-icon.png
+- dolve-icon-192.png
+- dolve-icon-512.png
 - daymark-icon-192.png
 - daymark-icon-512.png
+- daymark-icon-1024.png
 
-The dolve-icon-192.png and dolve-icon-512.png files are included as the dedicated Dolve PWA icons. Add them if they are not already in your repository.
+The ZIP contains the complete project folder for convenience. The icon files use the approved Dolve mark without sun rays, centered within the app tile. The browser tab now uses the same approved artwork and no longer points to the older SVG approximation. The manifest uses non-maskable icons to avoid the platform shifting/cropping the mark.
 
-This ZIP includes the prior button-contrast refinements plus the requested logo fixes. No Stage 5 work is included.
+If the old icon remains after deployment, refresh the website and remove/re-add the home-screen app shortcut so the browser fetches the updated manifest and icon.
