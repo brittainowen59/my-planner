@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eaf1fb">
-<title>Daymark — Your day, in view</title>
+<meta name="theme-color" content="#f5f7fb">
+<title>Dolve — Your day, in view</title>
 <style>
 :root{
-  --bg:#eaf1fb;--surface:#fff;--surface2:#f5f8fd;--text:#202b3c;--muted:#738096;
-  --line:#e5eaf2;--accent:#5579c9;--accent2:#e8efff;--green:#32866d;--red:#c65e64;
+  --bg:#f5f7fb;--surface:#fff;--surface2:#f8f9fc;--text:#252b3a;--muted:#788196;
+  --line:#e9edf4;--accent:#657fda;--accent2:#edf0ff;--green:#32866d;--red:#c65e64;
   --shadow:0 8px 28px rgba(43,64,100,.07);--radius:18px;
 }
 body.dark{
@@ -16,6 +16,12 @@ body.dark{
   --line:#2d3b50;--accent:#91adf4;--accent2:#293a5c;--green:#73c7a9;--red:#ef9298;
   --shadow:0 8px 28px rgba(0,0,0,.18);
 }
+body[data-background="blue"]{--bg:#edf4fb}
+body[data-background="green"]{--bg:#eef5f0}
+body[data-background="pink"]{--bg:#fbf0f3}
+body[data-background="purple"]{--bg:#f3f0fa}
+body[data-background="yellow"]{--bg:#faf6e9}
+body.dark[data-background]{--bg:#171c29}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}
 button,input,select,textarea{font:inherit}
@@ -24,7 +30,7 @@ button{cursor:pointer}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
 .brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 
-.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand-title-row{display:flex;align-items:center;gap:9px}.brand-symbol{width:34px;height:34px;object-fit:contain;display:block}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
 .header-actions{display:flex;gap:9px;align-items:center}
 .icon-btn,.secondary,.primary,.danger{border:0;border-radius:11px;padding:10px 14px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 .icon-btn{width:42px;height:42px;padding:0;font-size:18px}
@@ -86,6 +92,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .pill{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--accent2);color:var(--accent);font-size:11px;font-weight:650}
 .saved{color:var(--green);font-size:11px}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+.appearance-palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:10px 0 14px}.appearance-swatch{height:42px;border:2px solid var(--line);border-radius:12px;position:relative;box-shadow:0 2px 7px rgba(25,40,70,.08)}.appearance-swatch[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}.appearance-swatch[data-bg="white"]{background:#f5f7fb}.appearance-swatch[data-bg="blue"]{background:#edf4fb}.appearance-swatch[data-bg="green"]{background:#eef5f0}.appearance-swatch[data-bg="pink"]{background:#fbf0f3}.appearance-swatch[data-bg="purple"]{background:#f3f0fa}.appearance-swatch[data-bg="yellow"]{background:#faf6e9}.appearance-swatch span{position:absolute;inset:auto 0 3px;text-align:center;font-size:9px;font-weight:700;color:#3c4658}.appearance-dark-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid var(--line)}.appearance-dark-row input{width:18px;height:18px;accent-color:var(--accent)}
 @media(max-width:800px){.home-grid,.calendar-layout,.todo-layout,.detail-grid{grid-template-columns:1fr}.tools-grid{grid-template-columns:1fr}.app{padding:18px 14px 40px}.tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;overflow:visible}.tab{padding:9px 4px;font-size:13px;white-space:nowrap;min-width:0}.timer-wrap{justify-content:flex-start}}
 @media(max-width:800px){.event-form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.event-form-grid .field.full{grid-column:1/-1}.event-form-grid input[type="time"]{width:108px;max-width:100%;padding:9px 6px}.event-time-field{max-width:120px}.field input,.field select,.field textarea,.note textarea,#classNotes{font-size:16px!important}.tabs{top:8px;border-radius:14px;margin-left:0;margin-right:0;width:100%}.classes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.class-card{padding:13px}.class-card h3{font-size:14px;overflow-wrap:anywhere}.class-card .grade{font-size:23px}.school-fields{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:1/-1}}
 @media(max-width:600px){.notes-layout-toggle .control-label{display:none}.notes-layout-toggle button{width:34px;height:34px;padding:0;font-size:16px}.notes-layout-toggle button .control-icon{display:inline!important}.note-add-label{display:none}#addNote{width:34px;height:34px;padding:0;font-size:20px;line-height:1}}@media(min-width:601px){.notes-layout-toggle .control-icon{display:none}}@media(max-width:380px){.app{padding-left:10px;padding-right:10px}.tab{font-size:12px;padding:9px 2px}.card{padding:16px}}
@@ -102,8 +109,8 @@ html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior-x:none}.app{
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div class="brand-title-row"><h1>Daymark</h1><span class="streak-badge hide" id="triviaStreakBadge" aria-label="Daily trivia streak">🔥 <b id="triviaStreakNumber">0</b></span></div><p>Your day, in view.</p></div>
-  <div class="header-actions"><button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button><button class="icon-btn home-customize-button" id="homeCustomizeBtn" aria-label="Customize home screen" title="Customize Home">☷</button><button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">☾</button></div>
+  <div class="brand"><div class="brand-title-row"><img class="brand-symbol" src="dolve-mark.png" alt="Dolve symbol"><h1>Dolve</h1><span class="streak-badge hide" id="triviaStreakBadge" aria-label="Daily trivia streak">🔥 <b id="triviaStreakNumber">0</b></span></div><p>Your day, in view.</p></div>
+  <div class="header-actions"><button class="icon-btn home-customize-button" id="homeCustomizeBtn" aria-label="Customize home screen" title="Customize Home">☷</button><button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button></div>
 </header>
 <nav class="tabs" aria-label="Main navigation">
   <button class="tab active" data-view="home">Home</button><button class="tab" data-view="school">School</button><button class="tab" data-view="calendar">Calendar</button><button class="tab" data-view="todo">To-Do</button>
@@ -188,7 +195,7 @@ html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior-x:none}.app{
   <div class="card todo-card"><div class="todo-heading"><h2>Your tasks</h2><div class="filter-row"><button class="secondary" data-filter="all">All</button><button class="secondary" data-filter="active">Active</button><button class="secondary" data-filter="completed">Completed</button></div></div><div class="task-list" id="allTodoTasks"></div></div>
 </section>
 </main>
-<footer>Daymark · Your information is saved in this browser on this device.</footer>
+<footer>Dolve · Your information is saved in this browser on this device.</footer>
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h2 id="modalTitle">Add task</h2><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary" id="modalCancel">Cancel</button><button type="submit" class="primary">Save</button></div></form></div></div>
@@ -281,8 +288,8 @@ async function deletePushReminder(id,kind){if(!pushAuth()?.clientId)return;try{a
 let currentView='home', selectedClass=null, selectedDate=todayISO(), calMonth=new Date().getMonth(), calYear=new Date().getFullYear(), taskFilter='all', calendarView='month', weekLayout=localStorage.getItem('daymark-week-layout')||'columns', notesLayout=localStorage.getItem('daymark-notes-layout')||(matchMedia('(max-width:460px)').matches?'one':'two');
 function showView(view){currentView=view;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('homeCustomizeBtn').classList.toggle('hide',view!=='home');$('settingsBtn').classList.toggle('hide',view!=='home'); if(view==='school')renderSchool();if(view==='calendar')renderCalendar();if(view==='todo')renderTodo();}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-$('themeToggle').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('daymark-dark',document.body.classList.contains('dark')?'1':'0');$('themeToggle').textContent=document.body.classList.contains('dark')?'☀':'☾';});
-if(localStorage.getItem('daymark-dark')==='1'){document.body.classList.add('dark');$('themeToggle').textContent='☀';}
+if(localStorage.getItem('daymark-dark')==='1'){document.body.classList.add('dark');}
+document.body.dataset.background=localStorage.getItem('daymark-background')||'white';
 $('homeCustomizeBtn').classList.toggle('hide',currentView!=='home');$('settingsBtn').classList.toggle('hide',currentView!=='home');
 const now=new Date();$('greeting').textContent=`Good ${now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}.`;$('dateLine').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
 const quotes=[
@@ -576,8 +583,9 @@ function openHomeCustomizer(){
 }
 function openSettings(){
  const n=data.notificationSettings;
- const fields=`<p class="settings-intro">Control how Daymark behaves. More settings categories can be added here later.</p><div class="settings-group"><h3>Notifications</h3><label class="setting-row"><span><b>Show Reminder Options</b><small>Show or hide reminder controls when creating tasks and events.</small></span><input type="checkbox" name="showReminderOptions" ${n.showReminderOptions?'checked':''}></label><label class="setting-row"><span><b>Task Notifications</b><small>Allow delivery of saved task reminders. Turning this off keeps your reminders saved.</small></span><input type="checkbox" name="taskNotifications" ${n.taskNotifications?'checked':''}></label><label class="setting-row"><span><b>Event Notifications</b><small>Allow delivery of saved calendar reminders. Turning this off keeps your reminders saved.</small></span><input type="checkbox" name="eventNotifications" ${n.eventNotifications?'checked':''}></label><div class="field full" style="margin-top:12px"><button type="button" class="primary" id="connectPushBtn">Connect this iPhone</button><button type="button" class="secondary" id="testPushBtn" style="margin-left:8px">Send test notification</button><small id="pushConnectionStatus" class="small-muted" style="display:block;margin-top:8px">${localStorage.getItem('daymark-push-connected')==='1'?'This device has been connected previously.':'Connect Daymark to allow notifications when the app is closed.'}</small></div></div><div class="settings-group"><h3>Tasks & Calendar</h3><label class="setting-row"><span><b>Enable Repeat</b><small>Show or hide repeat controls when creating tasks and events. Existing repeat schedules are preserved when hidden.</small></span><input type="checkbox" name="enableRepeat" ${n.enableRepeat?'checked':''}></label></div>`;
- openModal('Settings',fields,async v=>{const old={...data.notificationSettings};data.notificationSettings={showReminderOptions:v.showReminderOptions==='on',taskNotifications:v.taskNotifications==='on',eventNotifications:v.eventNotifications==='on',enableRepeat:v.enableRepeat==='on'};save();if(pushAuth()?.clientId){try{await syncAllPushReminders();}catch(e){console.warn('Reminder settings saved locally; server sync will retry on next connection.',e);}}});
+ const fields=`<p class="settings-intro">Personalize Dolve and control how it behaves.</p><div class="settings-group"><h3>Appearance</h3><p class="small-muted">Choose a background color.</p><div class="appearance-palette" id="appearancePalette"><button type="button" class="appearance-swatch" data-bg="white" aria-label="White background"><span>White</span></button><button type="button" class="appearance-swatch" data-bg="blue" aria-label="Blue background"><span>Blue</span></button><button type="button" class="appearance-swatch" data-bg="green" aria-label="Green background"><span>Green</span></button><button type="button" class="appearance-swatch" data-bg="pink" aria-label="Pink background"><span>Pink</span></button><button type="button" class="appearance-swatch" data-bg="purple" aria-label="Purple background"><span>Purple</span></button><button type="button" class="appearance-swatch" data-bg="yellow" aria-label="Yellow background"><span>Yellow</span></button></div><label class="appearance-dark-row"><span><b>Dark mode</b><small>Use the dark appearance.</small></span><input type="checkbox" id="appearanceDarkMode" name="darkMode" ${document.body.classList.contains('dark')?'checked':''}></label></div><div class="settings-group"><h3>Notifications</h3><label class="setting-row"><span><b>Show Reminder Options</b><small>Show or hide reminder controls when creating tasks and events.</small></span><input type="checkbox" name="showReminderOptions" ${n.showReminderOptions?'checked':''}></label><label class="setting-row"><span><b>Task Notifications</b><small>Allow delivery of saved task reminders. Turning this off keeps your reminders saved.</small></span><input type="checkbox" name="taskNotifications" ${n.taskNotifications?'checked':''}></label><label class="setting-row"><span><b>Event Notifications</b><small>Allow delivery of saved calendar reminders. Turning this off keeps your reminders saved.</small></span><input type="checkbox" name="eventNotifications" ${n.eventNotifications?'checked':''}></label><div class="field full" style="margin-top:12px"><button type="button" class="primary" id="connectPushBtn">Connect this iPhone</button><button type="button" class="secondary" id="testPushBtn" style="margin-left:8px">Send test notification</button><small id="pushConnectionStatus" class="small-muted" style="display:block;margin-top:8px">${localStorage.getItem('daymark-push-connected')==='1'?'This device has been connected previously.':'Connect Daymark to allow notifications when the app is closed.'}</small></div></div><div class="settings-group"><h3>Tasks & Calendar</h3><label class="setting-row"><span><b>Enable Repeat</b><small>Show or hide repeat controls when creating tasks and events. Existing repeat schedules are preserved when hidden.</small></span><input type="checkbox" name="enableRepeat" ${n.enableRepeat?'checked':''}></label></div>`;
+ openModal('Settings',fields,async v=>{document.body.classList.toggle('dark',v.darkMode==='on');localStorage.setItem('daymark-dark',v.darkMode==='on'?'1':'0');const old={...data.notificationSettings};data.notificationSettings={showReminderOptions:v.showReminderOptions==='on',taskNotifications:v.taskNotifications==='on',eventNotifications:v.eventNotifications==='on',enableRepeat:v.enableRepeat==='on'};save();if(pushAuth()?.clientId){try{await syncAllPushReminders();}catch(e){console.warn('Reminder settings saved locally; server sync will retry on next connection.',e);}}});
+ $('appearancePalette').querySelectorAll('[data-bg]').forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.bg===(document.body.dataset.background||'white')));button.addEventListener('click',()=>{document.body.dataset.background=button.dataset.bg;localStorage.setItem('daymark-background',button.dataset.bg);$('appearancePalette').querySelectorAll('[data-bg]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});});
  $('connectPushBtn').onclick=async()=>{const status=$('pushConnectionStatus'),button=$('connectPushBtn');button.disabled=true;status.textContent='Connecting…';try{await connectPush();status.textContent='Connected. Daymark can now send push notifications to this device.';}catch(e){status.textContent=e.message||'Could not connect notifications.';}finally{button.disabled=false;}};
  $('testPushBtn').onclick=async()=>{const status=$('pushConnectionStatus'),button=$('testPushBtn');button.disabled=true;try{if(!pushAuth()?.clientId)await connectPush();await pushRequest('/api/test',{method:'POST',body:'{}'});status.textContent='Test notification sent. It may take a few seconds to appear.';}catch(e){status.textContent=e.message||'Test notification failed.';}finally{button.disabled=false;}};
 }

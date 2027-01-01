@@ -1,0 +1,35 @@
+DOLVE PLANNER BRANDING + APPEARANCE UPDATE
+
+This ZIP contains the complete project for convenience.
+
+Files that changed and should be replaced in the GitHub repository root:
+- index.html
+- manifest.json
+- manifest.webmanifest
+- icon.svg
+- favicon.png
+- apple-touch-icon.png
+- daymark-icon-192.png
+- daymark-icon-512.png
+- daymark-icon-1024.png
+- dolve-mark.png (new)
+- dolve-icon-192.png (new)
+- dolve-icon-512.png (new)
+- dolve-icon-1024.png (new)
+
+No need to replace:
+- sw.js
+- README.md
+- README.txt
+
+What changed:
+- Replaced the old planner branding with the approved Dolve D/checkmark mark without sun rays.
+- Updated the app title/wordmark to Dolve.
+- Matched the six background choices to Dolve Daily:
+  White #f5f7fb, Blue #edf4fb, Green #eef5f0, Pink #fbf0f3,
+  Purple #f3f0fa, Yellow #faf6e9.
+- Removed the separate dark-mode header button.
+- Added background choices and the dark-mode toggle inside Settings > Appearance.
+- Header controls are now Customize Home followed by Settings at the far right.
+
+Upload the listed changed files into the repository root and commit. Do not upload the enclosing project folder itself.

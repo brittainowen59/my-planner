@@ -1,11 +1,11 @@
 {
-  "name": "Daymark",
-  "short_name": "Daymark",
+  "name": "Dolve",
+  "short_name": "Dolve",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071a3b",
-  "theme_color": "#071a3b",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
   "icons": [
     {
       "src": "daymark-icon-192.png",
