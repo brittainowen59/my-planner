@@ -1,17 +1,16 @@
-DOLVE PLANNER — CENTERED LOGO ICON UPDATE
+Dolve Planner logo refinement
 
 Replace these files in the root of your GitHub repository:
 - index.html
-- manifest.webmanifest
-- manifest.json
 - favicon.png
 - apple-touch-icon.png
 - dolve-icon-192.png
 - dolve-icon-512.png
+- dolve-icon-1024.png
 - daymark-icon-192.png
 - daymark-icon-512.png
 - daymark-icon-1024.png
+- manifest.json
+- manifest.webmanifest
 
-The ZIP contains the complete project folder for convenience. The icon files use the approved Dolve mark without sun rays, centered within the app tile. The browser tab now uses the same approved artwork and no longer points to the older SVG approximation. The manifest uses non-maskable icons to avoid the platform shifting/cropping the mark.
-
-If the old icon remains after deployment, refresh the website and remove/re-add the home-screen app shortcut so the browser fetches the updated manifest and icon.
+Other files are included for convenience. The main header symbol is slightly smaller (36px). The app icon uses the original Dolve mark with a clean blue background extended to the corners, removing the white corner gaps and avoiding the distorted lower edge.
