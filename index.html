@@ -50,7 +50,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .tab{border:0;background:transparent;color:var(--muted);padding:9px 15px;border-radius:10px;font-weight:600;white-space:nowrap}
 .tab.active{background:var(--accent2);color:var(--accent)}
 .view{display:none}.view.active{display:block}
-.greeting{margin:0 0 4px;font-size:27px;letter-spacing:-.8px}.subhead{margin:0 0 22px;color:var(--muted)}
+.greeting{margin:0 0 2px;font-size:27px;letter-spacing:-.8px}.subhead{margin:0 0 15px;color:var(--muted)}
 .grid{display:grid;gap:18px}.home-grid{grid-template-columns:1.1fr .9fr}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -59,7 +59,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .check{width:19px;height:19px;border:1.7px solid #aab5c7;border-radius:6px;flex:0 0 auto;margin-top:2px;background:transparent}
 .check.done{background:var(--green);border-color:var(--green);position:relative}.check.done:after{content:"✓";color:white;position:absolute;left:3px;top:-2px;font-size:14px}
 .task-main{flex:1;min-width:0}.task-title{font-weight:600}.task-meta{font-size:12px;color:var(--muted);margin-top:2px}.task-row.completed .task-title{text-decoration:line-through;color:var(--muted)}
-.progress-track{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:4px}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.progress-track{height:11px;background:var(--surface2);border:1px solid var(--accent);border-radius:99px;overflow:hidden;margin-top:5px;box-shadow:inset 0 1px 2px rgba(43,64,100,.08)}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
 .quote-card{background:linear-gradient(135deg,var(--accent2),var(--surface));border:1px solid var(--line)}
 .quote-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:800}.quote-text{font-size:19px;line-height:1.4;font-weight:650;margin:9px 0 4px;letter-spacing:-.2px}.quote-author{color:var(--muted);font-size:12px}
 .tools-grid{grid-template-columns:1fr 1fr;align-items:stretch}
@@ -114,6 +114,18 @@ html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior-x:none}.app{
 @media(max-width:800px){.home-grid{grid-template-columns:1fr}.home-column{gap:14px}}
 
 
+/* Compact home layout refinements. */
+[data-home-section="tasks"]{padding:18px}
+[data-home-section="tasks"] .card-head{margin-bottom:11px}
+.task-row{align-items:center}
+.task-edit{margin-left:auto;flex:0 0 auto;font-size:17px;padding:6px 8px}
+.trivia-card{padding:16px}
+.trivia-card .card-head{margin-bottom:9px}
+.trivia-card .trivia-question{font-size:14px;line-height:1.4;margin:6px 0 9px}
+.trivia-card .trivia-options{gap:6px}
+.trivia-card .trivia-option{padding:8px 10px;font-size:13px}
+.trivia-card .trivia-feedback{font-size:12px;padding:9px 10px}
+.trivia-card .trivia-submit{margin-top:9px;padding:8px 12px}
 /* Appearance refinements: shorter swatches, tinted outer cards, clean white inner controls. */
 .progress-track{background:var(--input-surface)}
 .note textarea{background:var(--input-surface);border-radius:8px;padding:8px 9px}
@@ -511,7 +523,7 @@ function answerDailyTrivia(){const today=todayISO();if(data.trivia.answeredDate=
 function taskCard(t){
  const c=data.classes.find(x=>x.id===t.classId);
  const meta=[t.due?fmt(t.due):'No due date',c?c.name:'',t.taskType==='School'?(t.schoolCategory||'Other'):t.taskType||'Personal',t.recurrence&&t.recurrence!=='Never'?'Repeats '+t.recurrence.toLowerCase():''].filter(Boolean).join(' · ');
- return `<div class="task-row ${t.done?'completed':''}"><button class="check ${t.done?'done':''}" data-toggle-task="${t.id}" aria-label="Mark task complete"></button><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(meta)}</div></div><button class="event-edit" data-edit-task="${t.id}" aria-label="Edit task" title="Edit task">✎</button><button class="danger" data-delete-task="${t.id}" aria-label="Delete task">×</button></div>`;
+ return `<div class="task-row ${t.done?'completed':''}"><button class="check ${t.done?'done':''}" data-toggle-task="${t.id}" aria-label="Mark task complete"></button><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(meta)}</div></div><button class="event-edit task-edit" data-edit-task="${t.id}" aria-label="Edit task" title="Edit task">✎</button></div>`;
 }
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderHome(){
@@ -673,8 +685,8 @@ function renderCalendar(){
  $('calendarGrid').innerHTML=cells;renderWeekView();renderWeekList();renderDayView();renderDayEvents();
 }
 function weekStart(date){const d=dateObj(date);d.setDate(d.getDate()-d.getDay());return d;}
-function renderWeekView(){const start=weekStart(selectedDate),days=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const {events,tasks}=itemsForDate(iso);const items=[...events.map(e=>({id:e.id,title:e.title,cat:e.holiday?'holiday':categoryClass(e.category),time:e.time,holiday:e.holiday})),...tasks.map(t=>({title:t.title,cat:categoryClass(t.taskType||'Personal'),time:'',done:t.done}))];days.push(`<button class="week-day ${iso===selectedDate?'selected':''} ${iso===todayISO()?'today':''}" data-date="${iso}"><div class="week-name">${d.toLocaleDateString(undefined,{weekday:'short'})}</div><div class="week-date">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</div>${items.length?items.map(it=>`<div class="calendar-item ${it.cat}">${it.time?formatTime(it.time)+' · ':''}${esc(it.title)}${it.holiday||!it.id?'':` <span class=\"event-edit\" role=\"button\" tabindex=\"0\" data-edit-event=\"${esc(it.id)}\" aria-label=\"Edit ${esc(it.title)}\" title=\"Edit event\">✎</span>`}</div>`).join(''):'<div class="week-empty">Nothing scheduled</div>'}</button>`);} $('weekStrip').innerHTML=days.join('');}
-function renderWeekList(){const start=weekStart(selectedDate),days=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=toISO(d);const {events,tasks}=itemsForDate(iso);const items=[...events.map(e=>({id:e.id,title:e.title,cat:e.holiday?'holiday':categoryClass(e.category),time:e.time,meta:e.category||'Event',holiday:e.holiday})),...tasks.map(t=>({title:t.title,cat:categoryClass(t.taskType||'Personal'),time:'',meta:t.taskType||'Personal'}))];days.push(`<button class="week-list-day ${iso===selectedDate?'selected':''}" data-date="${iso}"><div class="week-list-heading">${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div>${items.length?`<div class="week-list-items">${items.map(it=>`<div class="calendar-item ${it.cat}">${it.time?formatTime(it.time)+' · ':''}${esc(it.title)} <span class="small-muted">${esc(it.meta)}</span></div>`).join('')}</div>`:'<div class="week-empty">Nothing scheduled</div>'}</button>`);} $('weekList').innerHTML=days.join('');}
+function renderWeekView(){const start=weekStart(selectedDate),days=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const {events,tasks}=itemsForDate(iso);const items=[...events.map(e=>({id:e.id,title:e.title,cat:e.holiday?'holiday':categoryClass(e.category),time:e.time,holiday:e.holiday})),...tasks.map(t=>({taskId:t.id,title:t.title,cat:categoryClass(t.taskType||'Personal'),time:'',done:t.done}))];days.push(`<button class="week-day ${iso===selectedDate?'selected':''} ${iso===todayISO()?'today':''}" data-date="${iso}"><div class="week-name">${d.toLocaleDateString(undefined,{weekday:'short'})}</div><div class="week-date">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</div>${items.length?items.map(it=>`<div class="calendar-item ${it.cat}">${it.time?formatTime(it.time)+' · ':''}${esc(it.title)}${it.holiday?'':it.taskId?` <span class=\"event-edit\" role=\"button\" tabindex=\"0\" data-edit-task=\"${esc(it.taskId)}\" aria-label=\"Edit ${esc(it.title)}\" title=\"Edit task\">✎</span>`:it.id?` <span class=\"event-edit\" role=\"button\" tabindex=\"0\" data-edit-event=\"${esc(it.id)}\" aria-label=\"Edit ${esc(it.title)}\" title=\"Edit event\">✎</span>`:''}</div>`).join(''):'<div class="week-empty">Nothing scheduled</div>'}</button>`);} $('weekStrip').innerHTML=days.join('');}
+function renderWeekList(){const start=weekStart(selectedDate),days=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=toISO(d);const {events,tasks}=itemsForDate(iso);const items=[...events.map(e=>({id:e.id,title:e.title,cat:e.holiday?'holiday':categoryClass(e.category),time:e.time,meta:e.category||'Event',holiday:e.holiday})),...tasks.map(t=>({taskId:t.id,title:t.title,cat:categoryClass(t.taskType||'Personal'),time:'',meta:t.taskType||'Personal'}))];days.push(`<button class="week-list-day ${iso===selectedDate?'selected':''}" data-date="${iso}"><div class="week-list-heading">${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</div>${items.length?`<div class="week-list-items">${items.map(it=>`<div class="calendar-item ${it.cat}">${it.time?formatTime(it.time)+' · ':''}${esc(it.title)} <span class="small-muted">${esc(it.meta)}</span>${it.taskId?` <span class="event-edit" role="button" tabindex="0" data-edit-task="${esc(it.taskId)}" aria-label="Edit ${esc(it.title)}" title="Edit task">✎</span>`:it.id&&!it.holiday?` <span class="event-edit" role="button" tabindex="0" data-edit-event="${esc(it.id)}" aria-label="Edit ${esc(it.title)}" title="Edit event">✎</span>`:''}</div>`).join('')}</div>`:'<div class="week-empty">Nothing scheduled</div>'}</button>`);} $('weekList').innerHTML=days.join('');}
 function renderDayView(){const {events,tasks}=itemsForDate(selectedDate);const list=[...events.map(e=>agendaEventHTML(e)),...tasks.map(t=>taskCard(t))];$('dayViewContent').innerHTML=`<h3>${dateObj(selectedDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h3>${list.length?list.join(''):'<div class="empty">Nothing scheduled for this day.</div>'}`;}
 function renderDayEvents(){
  $('selectedDateLabel').textContent=dateObj(selectedDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
@@ -735,6 +747,7 @@ function taskFields(defaultDate=todayISO(),classId='',mode='personal',task=null)
  </div>
  ${reminderFields('task',task||{})}
  <div class="field full"><label>Notes / details</label><textarea name="notes" placeholder="Details, reminders, or instructions...">${esc(task?.notes||'')}</textarea></div>
+ ${task?`<div class="field full"><button type="button" class="danger event-delete-action" data-modal-delete-task="${esc(task.id)}">Delete task</button></div>`:''}
  </div>`;
 }
 function openTaskModal(defaultDate=todayISO(),classId='',mode='personal',taskId=''){
@@ -781,6 +794,7 @@ document.addEventListener('click',e=>{
  const editTask=e.target.closest('[data-edit-task]');if(editTask){e.preventDefault();e.stopPropagation();const t=data.tasks.find(x=>x.id===editTask.dataset.editTask);if(t)openTaskModal(t.due||todayISO(),t.classId||'',t.taskType==='School'?'school':'personal',t.id);return;}
  const editEvent=e.target.closest('[data-edit-event]');if(editEvent){e.preventDefault();e.stopPropagation();openEventModal(editEvent.dataset.editEvent);return;}
  const deleteEvent=e.target.closest('[data-modal-delete-event]');if(deleteEvent){e.preventDefault();const id=deleteEvent.dataset.modalDeleteEvent;if(confirm('Delete this event from your calendar?')){deletePushReminder(id,'event');data.events=data.events.filter(event=>event.id!==id);save();closeModal();renderCalendar();renderHome();}return;}
+ const deleteTask=e.target.closest('[data-modal-delete-task]');if(deleteTask){e.preventDefault();const id=deleteTask.dataset.modalDeleteTask;if(confirm('Delete this task?')){deletePushReminder(id,'task');data.tasks=data.tasks.filter(task=>task.id!==id);save();closeModal();refresh();}return;}
  const toggle=e.target.closest('[data-toggle-task]');if(toggle){const t=data.tasks.find(x=>x.id===toggle.dataset.toggleTask);if(t){if(!t.done){const row=toggle.closest('.task-row');if(row){row.classList.add('completing');toggle.classList.add('done');toggle.textContent='✓';}toggle.disabled=true;setTimeout(()=>{t.done=true;const nextDue=nextRepeatDate(t);if(nextDue&&!t.nextOccurrenceId){const next={...t,id:uid(),due:nextDue,done:false,nextOccurrenceId:null,reminderAt:''};t.nextOccurrenceId=next.id;data.tasks.push(next);}save();refresh();if(pushAuth()?.clientId)syncOnePushReminder(t,'task').catch(console.warn);},320);}else{t.done=false;save();refresh();if(pushAuth()?.clientId)syncOnePushReminder(t,'task').catch(console.warn);}}}
  const del=e.target.closest('[data-delete-task]');if(del){deletePushReminder(del.dataset.deleteTask,'task');data.tasks=data.tasks.filter(t=>t.id!==del.dataset.deleteTask);save();refresh();}
  const dn=e.target.closest('[data-delete-note]');if(dn){data.notes=data.notes.filter(n=>n.id!==dn.dataset.deleteNote);save();renderHome();}
