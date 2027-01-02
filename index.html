@@ -59,7 +59,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .check{width:19px;height:19px;border:1.7px solid #aab5c7;border-radius:6px;flex:0 0 auto;margin-top:2px;background:transparent}
 .check.done{background:var(--green);border-color:var(--green);position:relative}.check.done:after{content:"✓";color:white;position:absolute;left:3px;top:-2px;font-size:14px}
 .task-main{flex:1;min-width:0}.task-title{font-weight:600}.task-meta{font-size:12px;color:var(--muted);margin-top:2px}.task-row.completed .task-title{text-decoration:line-through;color:var(--muted)}
-.progress-track{height:8px;background:var(--surface2);border:0;border-radius:99px;overflow:hidden;margin-top:3px;box-shadow:none}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.progress-track{height:10px;background:var(--surface2);border:0;border-radius:99px;overflow:hidden;margin-top:3px;box-shadow:none}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
 .tasks-home-card{padding:17px}.tasks-home-card .card-head{gap:8px;margin-bottom:9px}.tasks-home-card #quickAddTask{white-space:nowrap;flex:0 0 auto;padding:8px 11px;font-size:13px;line-height:1.25}.tasks-home-card .card-head>div{min-width:0}.tasks-home-card #progressCount{margin-top:1px}
 .quote-card{background:linear-gradient(135deg,var(--accent2),var(--surface));border:1px solid var(--line)}
 .quote-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:800}.quote-text{font-size:19px;line-height:1.4;font-weight:650;margin:9px 0 4px;letter-spacing:-.2px}.quote-author{color:var(--muted);font-size:12px}
@@ -130,7 +130,7 @@ html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior-x:none}.app{
 /* Appearance refinements: shorter swatches, tinted outer cards, clean white inner controls. */
 .progress-track{background:var(--input-surface)}
 /* A barely-there edge keeps the progress track visible on the white theme only. */
-body:not(.dark)[data-background="white"] .progress-track{border:1px solid #e2e5eb}
+body:not(.dark)[data-background="white"] .progress-track{height:12px;box-sizing:border-box;border:1px solid #e2e5eb}
 .note textarea{background:var(--input-surface);border-radius:8px;padding:8px 9px}
 .timer-controls input{background:var(--input-surface)}
 /* Clearer controls: interactive elements use a crisp surface rather than blending into the page tint. */
